@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.release-stage/
+build/
+dist/
+*.egg-info/
+.deploy/
+.dialog-cache/
+.venv/
+azure-logs/
+azure-logs.zip
+highscores.json
+static/
+deploy_online_azure.sh

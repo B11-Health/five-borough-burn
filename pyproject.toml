@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "five-borough-burn"
+version = "0.1.0"
+description = "AI-driven NYC terminal hustler sim."
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["tui", "terminal", "game", "nyc", "curses"]
+classifiers = [
+  "Environment :: Console :: Curses",
+  "Intended Audience :: End Users/Desktop",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Games/Entertainment :: Role-Playing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+online = [
+  "starlette>=0.46.2,<1",
+  "uvicorn>=0.34.2,<1",
+]
+
+[project.scripts]
+five-borough-burn = "main:main"
+five-borough-burn-online = "online_tui:main"
+five-borough-burn-roomd = "roomd:main"
+
+[tool.setuptools]
+py-modules = ["app", "main", "online_core", "online_tui", "roomd"]
