@@ -134,3 +134,8 @@ python -m twine upload dist/*
 ```
 
 `build` and `twine` are not bundled with this repo by default.
+
+For automated publishes, the repo also includes GitHub Actions trusted-publishing
+workflow config at `.github/workflows/release.yml`. Once a PyPI account/project is
+configured to trust `B11-Health/five-borough-burn` and that workflow file, future
+GitHub releases can publish to PyPI without storing a long-lived API token.
