@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "five-borough-burn"
-version = "0.1.0"
+version = "0.1.1"
 description = "AI-driven NYC terminal hustler sim."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,7 +16,9 @@ classifiers = [
   "Programming Language :: Python :: 3 :: Only",
   "Topic :: Games/Entertainment :: Role-Playing",
 ]
-dependencies = []
+dependencies = [
+  "windows-curses>=2.4.1; platform_system == 'Windows'",
+]
 
 [project.optional-dependencies]
 online = [

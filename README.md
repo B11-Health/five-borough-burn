@@ -23,6 +23,9 @@ From the repo:
 pip install .
 ```
 
+On Windows, `pip install five-borough-burn` now pulls `windows-curses`
+automatically as of `0.1.1`.
+
 If you want to host online multiplayer rooms too:
 
 ```sh

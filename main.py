@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import curses
 import hashlib
 import json
 import math
@@ -18,6 +17,16 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+
+try:
+    import curses
+except ModuleNotFoundError as exc:
+    if sys.platform == "win32":
+        raise SystemExit(
+            "Five Borough Burn needs the Windows curses shim. "
+            "Run `pip install --upgrade five-borough-burn` or `pip install windows-curses`."
+        ) from exc
+    raise
 
 
 AUTH_PATH = Path.home() / ".codex" / "auth.json"

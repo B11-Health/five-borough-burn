@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import argparse
-import curses
 import json
 import os
 import textwrap
@@ -12,6 +11,16 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
+
+try:
+    import curses
+except ModuleNotFoundError as exc:
+    if os.name == "nt":
+        raise SystemExit(
+            "Five Borough Burn multiplayer needs the Windows curses shim. "
+            "Run `pip install --upgrade five-borough-burn` or `pip install windows-curses`."
+        ) from exc
+    raise
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
